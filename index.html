@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Save Our Planet quiz</title>
+<meta name="claude:search" content="A five-question game-style quiz for Form 2 English students on environmental pollution and the modal verbs should and shouldn't. Players enter a name, answer timed multiple-choice questions on big coloured tiles, earn points for speed and see a score and review at the end. Similar to a Kahoot or Quizizz classroom quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#11402f,#0a261c);--ink:#fff;--card:light-dark(#ffffff,#16352a);--cink:light-dark(#10231b,#eef7f2);--a:#e21b3c;--b:#1368ce;--c:#d89e00;--ok:#26890c;--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(16px,4vw,32px);font-weight:700}
+header b{font-size:20px;color:var(--sun)}
+#hud{display:flex;gap:10px;flex-wrap:wrap}
+#hud span{background:rgba(255,255,255,.14);padding:4px 14px;border-radius:99px}
+main{flex:1;display:flex;flex-direction:column;width:100%;max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 28px}
+.v{display:none;flex:1;flex-direction:column}.v.on{display:flex}
+</style>
+<header><b>Save Our Planet</b><div id="hud"></div></header>
+<main>
+
+<style>
+#start{align-items:center;justify-content:center;text-align:center;gap:18px}
+#start svg{width:min(260px,60vw);height:auto}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0;font-weight:800}
+#start p{margin:0;max-width:34em;opacity:.9}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%;max-width:440px}
+#nm{flex:1 1 220px;padding:12px 16px;font-size:18px;border-radius:12px;border:0;background:#fff;color:#10231b}
+.go{background:var(--sun);color:#10231b;font-weight:800;font-size:20px;padding:12px 28px;border-radius:12px;min-height:48px;box-shadow:0 5px 0 #b38f00}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #b38f00}
+</style>
+<section class="v on" id="start">
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<circle cx="100" cy="100" r="88" fill="#1368ce"/>
+<path d="M52 58c18-6 30 4 26 18-3 10 10 14 6 26-4 13-22 10-30 22-8-12-16-34-10-50 2-6 4-12 8-16zM112 40c20 2 36 14 44 30-12 2-14 14-26 12-10-2-16 8-26 2-8-6-2-20-6-30 4-8 8-14 14-14zM120 110c14-4 30 4 34 20-6 18-22 32-40 36-4-14 4-22-2-34-2-10 0-18 8-22z" fill="#26890c"/>
+<path d="M100 196c-6-26-6-46 0-66 6 20 6 40 0 66z" fill="#7a4b1e"/>
+<path d="M100 150c-22-6-36-24-34-46 22 4 34 22 34 46zM100 140c20-8 32-26 28-48-20 6-30 24-28 48z" fill="#5fd068"/>
+</svg>
+<h1>Let's Check Our Understanding!</h1>
+<p>5 questions on environmental pollution and should / shouldn't. Answer fast to earn more points.</p>
+<form class="row" id="f"><input id="nm" placeholder="Your name" maxlength="24" autocomplete="off" aria-label="Your name"><button class="go" type="submit">Start</button></form>
+</section>
+
+<style>
+#play{gap:16px}
+#bar{height:10px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+#bar i{display:block;height:100%;width:100%;background:var(--sun);transition:width .25s linear}
+#qbox{flex:1;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--cink);border-radius:18px;padding:clamp(20px,4vw,40px);text-align:center;min-height:150px;position:relative}
+#qn{position:absolute;top:12px;left:16px;font-weight:700;opacity:.6;font-size:15px}
+#time{position:absolute;top:8px;right:14px;font-weight:800;font-size:26px;color:#1368ce}
+#q{font-size:clamp(24px,4.4vw,40px);line-height:1.15;font-weight:800;margin:0}
+#opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.o{display:flex;align-items:center;gap:14px;text-align:left;color:#fff;font-weight:700;font-size:clamp(18px,2.6vw,22px);padding:18px;border-radius:14px;min-height:88px;box-shadow:0 5px 0 rgba(0,0,0,.28);transition:opacity .2s,transform .1s}
+.o:active{transform:translateY(3px)}
+.o svg{flex:none;width:34px;height:34px}
+.o.dim{opacity:.3}
+.o.right{outline:5px solid #fff}
+#fb{min-height:48px;text-align:center;font-size:22px;font-weight:800}
+</style>
+<section class="v" id="play">
+<div id="bar"><i></i></div>
+<div id="qbox"><span id="qn"></span><span id="time"></span><p id="q"></p></div>
+<div id="opts"></div>
+<div id="fb" aria-live="polite"></div>
+</section>
+
+<style>
+#end{gap:18px;align-items:center;text-align:center}
+#big{font-size:clamp(56px,12vw,96px);line-height:1;font-weight:800;color:var(--sun);margin:6px 0 0}
+#msg{font-size:22px;margin:0}
+#rev{width:100%;max-width:720px;display:grid;gap:8px;text-align:left}
+#rev div{background:var(--card);color:var(--cink);border-radius:12px;padding:10px 14px;border-left:8px solid var(--ok)}
+#rev div.x{border-left-color:var(--a)}
+#rev small{display:block;opacity:.75;font-size:15px}
+</style>
+<section class="v" id="end">
+<h1 id="who"></h1>
+<p id="big"></p>
+<p id="msg"></p>
+<div id="rev"></div>
+<button class="go" id="again" type="button">Play again</button>
+</section>
+</main>
+
+<script>
+{
+const Q=[
+ {q:"Which causes air pollution?",o:["Planting trees","Factory smoke","Recycling paper"],a:1},
+ {q:"Rubbish thrown into rivers causes:",o:["Air pollution","Water pollution","Noise pollution"],a:1},
+ {q:"Which sentence is correct?",o:["We should throwing rubbish.","We should throws rubbish.","We should recycle plastic bottles."],a:2},
+ {q:"Which action reduces land pollution?",o:["Littering","Proper waste disposal","Burning rubbish openly"],a:1},
+ {q:"Which sentence gives good advice?",o:["We shouldn't waste water.","We should litter everywhere.","We shouldn't recycle."],a:0}
+];
+const T=20,COL=["var(--a)","var(--b)","var(--c)"];
+const SH=['<svg viewBox="0 0 40 40"><path d="M20 4 37 34H3z" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20z" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fff"/></svg>'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S={v:"start",name:"",i:0,score:0,picks:[]},left=T,tick=null,locked=false;
+
+function show(v){S.v=v;for(const s of document.querySelectorAll(".v"))s.classList.toggle("on",s.id===v);hud();}
+function hud(){$("hud").innerHTML=S.v==="start"?"":`<span>${esc(S.name)}</span><span>${S.score} pts</span>`;}
+function ask(){
+ locked=false;left=T;const q=Q[S.i];
+ $("qn").textContent=`Question ${S.i+1} of ${Q.length}`;$("q").textContent=q.q;$("fb").textContent="";
+ $("opts").innerHTML=q.o.map((t,k)=>`<button class="o" type="button" data-k="${k}" style="background:${COL[k]}">${SH[k]}<span>${esc(t)}</span></button>`).join("");
+ show("play");clock();clearInterval(tick);tick=setInterval(()=>{left--;clock();if(left<=0)pick(-1);},1000);
+}
+function clock(){$("time").textContent=Math.max(left,0);$("bar").firstElementChild.style.width=Math.max(left,0)/T*100+"%";}
+function pick(k){
+ if(locked)return;locked=true;clearInterval(tick);
+ const q=Q[S.i],ok=k===q.a,pts=ok?Math.round(500+500*left/T):0;
+ S.score+=pts;S.picks.push(k);hud();
+ for(const b of $("opts").children){const n=+b.dataset.k;if(n===q.a)b.classList.add("right");else b.classList.add("dim");}
+ $("fb").textContent=k<0?"Time's up!":ok?`Correct! +${pts}`:"Not quite!";
+ setTimeout(()=>{S.i++;S.i<Q.length?ask():end();},1800);
+}
+function end(){
+ const c=S.picks.filter((k,i)=>k===Q[i].a).length;
+ $("who").textContent=`Well done, ${S.name}!`;$("big").textContent=S.score+" pts";
+ $("msg").textContent=`You got ${c} out of ${Q.length} correct.`;
+ $("rev").innerHTML=Q.map((q,i)=>{const k=S.picks[i],ok=k===q.a;return `<div class="${ok?"":"x"}">${i+1}. ${esc(q.q)}<small>${ok?"Correct":"Your answer: "+(k<0?"no answer":esc(q.o[k]))+" · Correct: "+esc(q.o[q.a])}${ok?": "+esc(q.o[q.a]):""}</small></div>`}).join("");
+ show("end");
+}
+$("f").addEventListener("submit",e=>{e.preventDefault();S.name=$("nm").value.trim()||"Player";S.i=0;S.score=0;S.picks=[];ask();});
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".o");if(b)pick(+b.dataset.k);});
+$("again").addEventListener("click",()=>{S={v:"start",name:S.name,i:0,score:0,picks:[]};$("nm").value=S.name;show("start");});
+window.claude?.hot?.snapshot?.(()=>S);
+const boot=d=>{if(d&&d.v&&d.v!=="start"){S=d;if(S.v==="end")end();else if(S.i<Q.length)ask();else end();}};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
